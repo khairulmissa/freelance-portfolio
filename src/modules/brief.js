@@ -15,7 +15,7 @@ function validate(form) {
 function compose(form) {
   const data = new FormData(form);
   const lines = [
-    `Hi Khairul, I'm ${data.get("name")}.`,
+    `Hi Khairulmissa, I'm ${data.get("name")}.`,
     "",
     data.get("service") && `Project type: ${data.get("service")}`,
     data.get("budget") && `Budget: ${data.get("budget")}`,
