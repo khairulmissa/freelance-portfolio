@@ -1,5 +1,5 @@
 export const profile = {
-  name: "Khairul Miswany",
+  name: "KayCobalt by Khairulmissa",
   availability: "Taking on new projects",
   response: "Within one working day",
   email: "khairulmissamiswany@gmail.com",
