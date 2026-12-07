@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Khairul Miswany · Freelance web &amp; app developer, Kuala Lumpur</title>
+    <meta
+      name="description"
+      content="Freelance developer in Kuala Lumpur. Websites, web systems and mobile apps for small businesses, designed, built and launched by one person you can talk to directly."
+    />
+    <meta name="theme-color" content="#F3EFE7" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Khairul Miswany · Freelance developer" />
+    <meta
+      property="og:description"
+      content="Websites, web systems and mobile apps for small businesses in Malaysia."
+    />
+    <meta property="og:image" content="/images/bensfry-desktop.webp" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (() => {
+        const saved = localStorage.getItem("theme");
+        const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <div class="container header-row">
+        <a class="wordmark" href="#top" aria-label="Khairul Miswany, home">
+          <span class="wordmark-name">Khairul Miswany</span>
+          <span class="wordmark-role">Freelance developer</span>
+        </a>
+
+        <nav class="nav" id="nav" aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#about">About</a>
+          <a class="nav-cta" href="#contact">Start a project</a>
+        </nav>
+
+        <div class="header-tools">
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark theme">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" /></svg>
+          </button>
+          <button
+            class="icon-btn menu-btn"
+            type="button"
+            data-menu-toggle
+            aria-controls="nav"
+            aria-expanded="false"
+            aria-label="Open menu"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow reveal">Websites · Web systems · Mobile apps</p>
+            <h1 class="hero-title reveal">
+              Software for small businesses that has to <em>work on a Tuesday</em>, not just look good in a pitch.
+            </h1>
+            <p class="hero-lead reveal">
+              I’m Khairul, an independent developer in Kuala Lumpur. I design, build and launch websites,
+              internal tools and Flutter apps, and you deal with me from the first call to the last fix.
+            </p>
+            <div class="hero-actions reveal">
+              <a class="btn btn-solid" href="#contact">Tell me about your project</a>
+              <a class="btn btn-line" href="#work">See recent work</a>
+            </div>
+          </div>
+
+          <aside class="status-card reveal" aria-label="Availability">
+            <dl>
+              <div>
+                <dt>Status</dt>
+                <dd><span class="pulse" aria-hidden="true"></span><span data-profile="availability"></span></dd>
+              </div>
+              <div>
+                <dt>Local time</dt>
+                <dd><span data-clock>--:--</span> <span class="muted">KL, GMT+8</span></dd>
+              </div>
+              <div>
+                <dt>Replies</dt>
+                <dd data-profile="response"></dd>
+              </div>
+              <div>
+                <dt>Works with</dt>
+                <dd>Clients anywhere in Malaysia, remote or on site in the Klang Valley</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="container">
+          <ul class="ledger reveal" aria-label="Numbers from shipped projects">
+            <li><strong>37</strong><span>menu items a client updates from one file</span></li>
+            <li><strong>100 m</strong><span>geofence that decides if staff can clock in</span></li>
+            <li><strong>91.5%</strong><span>test accuracy on a food image model</span></li>
+            <li><strong>6</strong><span>speech games built for children in therapy</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="feature" aria-labelledby="feature-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-index">01</p>
+            <div>
+              <h2 id="feature-title" class="section-title reveal">One client, two builds</h2>
+              <p class="section-lead reveal">
+                Ben’s Fry is a fried chicken shop in Pasir Gudang, Johor. It started with a website.
+                Then the owner asked for a better way to track staff attendance.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-grid">
+            <figure class="feature-shot reveal">
+              <div class="browser">
+                <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>bensfry.netlify.app</span></div>
+                <img src="/images/bensfry-desktop.webp" width="1440" height="900" alt="Ben’s Fry website on desktop, showing the hero and menu" loading="lazy" />
+              </div>
+              <img class="phone" src="/images/bensfry-mobile.webp" width="486" height="1052" alt="Ben’s Fry website on a phone" loading="lazy" />
+            </figure>
+
+            <div class="feature-notes">
+              <article class="note reveal">
+                <p class="note-tag">Build 1 · Website</p>
+                <h3>A menu the owner updates without calling a developer</h3>
+                <p>
+                  Prices, hours and contact details live in one config file, so a price change takes a minute,
+                  not a call to the developer. The site shows “Open now” or “Closed” in Malaysia time and
+                  gives customers one tap to WhatsApp, call, Google Maps or Waze.
+                </p>
+                <button class="link-btn" type="button" data-open-project="bensfry-web">Read the case study</button>
+              </article>
+              <article class="note reveal">
+                <p class="note-tag">Build 2 · Web system</p>
+                <h3>Clock in only when you are actually at the shop</h3>
+                <p>
+                  Staff clock in and out from their own phones. The system checks their GPS against the restaurant,
+                  rejects weak signals, flags late arrivals after a grace period and gives the owner monthly reports
+                  and a CSV export for payroll.
+                </p>
+                <button class="link-btn" type="button" data-open-project="bensfry-attendance">Read the case study</button>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="work" id="work" aria-labelledby="work-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-index">02</p>
+            <div>
+              <h2 id="work-title" class="section-title reveal">Selected work</h2>
+              <p class="section-lead reveal">Client work, products and research. Open any project for the full story.</p>
+            </div>
+          </div>
+
+          <div class="filters reveal" role="group" aria-label="Filter projects" data-filters></div>
+          <ol class="project-list" data-projects></ol>
+        </div>
+        <div class="hover-preview" data-preview aria-hidden="true"><img alt="" /></div>
+      </section>
+
+      <section class="services" id="services" aria-labelledby="services-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-index">03</p>
+            <div>
+              <h2 id="services-title" class="section-title reveal">What I can build for you</h2>
+              <p class="section-lead reveal">
+                Fixed scope, fixed quote. If something is not a good fit for me, I will tell you on the first call.
+              </p>
+            </div>
+          </div>
+          <div class="service-grid" data-services></div>
+        </div>
+      </section>
+
+      <section class="process" id="process" aria-labelledby="process-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-index">04</p>
+            <div>
+              <h2 id="process-title" class="section-title reveal">How a project runs</h2>
+              <p class="section-lead reveal">No surprises on scope, price or dates. You see progress every week.</p>
+            </div>
+          </div>
+          <ol class="steps" data-process></ol>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="container about-grid">
+          <figure class="portrait reveal">
+            <img src="/images/profile.webp" width="800" height="1000" alt="Portrait of Khairul Miswany" loading="lazy" />
+          </figure>
+          <div class="about-copy">
+            <p class="section-index">05</p>
+            <h2 id="about-title" class="section-title reveal">Hi, I’m Khairul.</h2>
+            <div class="prose reveal">
+              <p>
+                I’m a software engineer finishing my degree at UniKL MIIT and a Nitori International Scholar.
+                I also spent three years as a project admin at JAK MAX, coordinating with Telekom Malaysia,
+                TNB and local councils, so I know what it costs a business when a supplier goes quiet.
+              </p>
+              <p>
+                That is how I run freelance work: clear quotes, weekly updates and code you own at the end.
+                I work alone, which keeps things fast and means you always talk to the person writing the code.
+              </p>
+            </div>
+            <dl class="toolkit reveal">
+              <div><dt>Web</dt><dd>HTML, CSS, JavaScript, Vite, Laravel, PHP</dd></div>
+              <div><dt>Mobile</dt><dd>Flutter, Dart, Firebase, SQLite</dd></div>
+              <div><dt>Back end</dt><dd>FastAPI, Python, MySQL, REST APIs</dd></div>
+              <div><dt>AI</dt><dd>PyTorch, speech recognition, local LLMs with Ollama</dd></div>
+              <div><dt>Ship</dt><dd>Netlify, GitHub, Google Search Console, Figma</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <div class="container faq-grid">
+          <div>
+            <p class="section-index">06</p>
+            <h2 id="faq-title" class="section-title reveal">Before you ask</h2>
+          </div>
+          <div class="faq-list" data-faq></div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="container contact-grid">
+          <div class="contact-intro">
+            <p class="section-index">07</p>
+            <h2 id="contact-title" class="section-title reveal">Start a project</h2>
+            <p class="section-lead reveal">
+              A few lines is enough. I reply with questions or a rough estimate, usually within one working day.
+            </p>
+            <ul class="contact-links reveal">
+              <li>
+                <span>Email</span>
+                <a data-profile-link="email"></a>
+                <button class="copy-btn" type="button" data-copy-email>Copy</button>
+              </li>
+              <li><span>WhatsApp</span><a data-profile-link="whatsapp" target="_blank" rel="noopener"></a></li>
+              <li><span>LinkedIn</span><a data-profile-link="linkedin" target="_blank" rel="noopener">Profile</a></li>
+              <li><span>GitHub</span><a data-profile-link="github" target="_blank" rel="noopener">Code</a></li>
+            </ul>
+          </div>
+
+          <form class="brief reveal" name="brief" method="POST" data-netlify="true" netlify-honeypot="company" data-brief novalidate>
+            <input type="hidden" name="form-name" value="brief" />
+            <p class="hidden-field"><label>Company <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+
+            <fieldset>
+              <legend>What do you need?</legend>
+              <div class="choice-row">
+                <label class="choice"><input type="radio" name="service" value="Business website" data-service-id="website" /><span>Website</span></label>
+                <label class="choice"><input type="radio" name="service" value="Web system or internal tool" data-service-id="system" /><span>Web system</span></label>
+                <label class="choice"><input type="radio" name="service" value="Mobile app" data-service-id="mobile" /><span>Mobile app</span></label>
+                <label class="choice"><input type="radio" name="service" value="AI feature" data-service-id="ai" /><span>AI feature</span></label>
+                <label class="choice"><input type="radio" name="service" value="Something else" data-service-id="other" /><span>Something else</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Budget</legend>
+              <div class="choice-row">
+                <label class="choice"><input type="radio" name="budget" value="Under RM 2,000" /><span>Under RM 2k</span></label>
+                <label class="choice"><input type="radio" name="budget" value="RM 2,000 to 5,000" /><span>RM 2k to 5k</span></label>
+                <label class="choice"><input type="radio" name="budget" value="RM 5,000 to 10,000" /><span>RM 5k to 10k</span></label>
+                <label class="choice"><input type="radio" name="budget" value="Not sure yet" /><span>Not sure yet</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Your name</span>
+                <input name="name" autocomplete="name" required />
+              </label>
+              <label class="field">
+                <span>Email or WhatsApp number</span>
+                <input name="reply_to" autocomplete="email" required />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>About the project</span>
+              <textarea name="message" rows="5" required placeholder="What does your business do, and what should this website or app help with?"></textarea>
+            </label>
+
+            <label class="field">
+              <span>When do you need it?</span>
+              <select name="timeline">
+                <option value="Flexible">Flexible</option>
+                <option value="Within a month">Within a month</option>
+                <option value="1 to 3 months">1 to 3 months</option>
+                <option value="Later this year">Later this year</option>
+              </select>
+            </label>
+
+            <div class="form-actions">
+              <button class="btn btn-solid" type="submit">Send brief</button>
+              <button class="btn btn-line" type="button" data-whatsapp-brief>Send on WhatsApp instead</button>
+            </div>
+            <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <p>© <span data-year></span> Khairul Miswany. Built from scratch, no templates.</p>
+        <p class="muted"><span data-clock>--:--</span> in Kuala Lumpur</p>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+
+    <dialog class="case" data-case aria-labelledby="case-title">
+      <div class="case-inner" data-case-body></div>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

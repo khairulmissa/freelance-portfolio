@@ -1,0 +1,257 @@
+.case {
+  width: min(1080px, 100% - 32px);
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 40px 120px -20px rgba(0, 0, 0, 0.5);
+}
+
+.case::backdrop {
+  background: rgba(15, 14, 12, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.case[open] {
+  animation: case-in 0.45s var(--ease);
+}
+
+.case[open]::backdrop {
+  animation: fade-in 0.3s var(--ease);
+}
+
+@keyframes case-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.case-inner {
+  display: grid;
+  gap: 40px;
+  padding: clamp(24px, 4.5vw, 56px);
+}
+
+.case-head {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding-right: 96px;
+}
+
+.case-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.case-kicker span:first-child {
+  color: var(--accent);
+}
+
+.case-title {
+  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  letter-spacing: -0.03em;
+}
+
+.case-client {
+  color: var(--ink-2);
+}
+
+.case-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  font-size: 14px;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.case-close:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.case-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.case-gallery figure {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.case-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.case-gallery.count-2 {
+  grid-template-columns: 3fr 1fr;
+}
+
+.case-gallery.count-2 figure:not(.is-wide) img {
+  object-fit: contain;
+}
+
+.case-gallery .is-wide {
+  grid-column: span 1;
+}
+
+.case-cover {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.case-cover .monogram {
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  font-size: 56px;
+}
+
+.case-cover p {
+  max-width: 36ch;
+  color: var(--ink-2);
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px 56px;
+}
+
+.case-block {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.case-block h3 {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.case-block p {
+  font-size: 17px;
+}
+
+.case-list {
+  display: grid;
+  gap: 10px;
+  counter-reset: built;
+}
+
+.case-list li {
+  position: relative;
+  padding-left: 34px;
+  counter-increment: built;
+}
+
+.case-list li::before {
+  content: counter(built, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.case-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.case-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.case-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+@media (max-width: 760px) {
+  .case {
+    width: 100%;
+    max-height: 100dvh;
+    height: 100dvh;
+    border-radius: 0;
+    border: 0;
+  }
+
+  .case-head {
+    padding-right: 0;
+    padding-top: 48px;
+  }
+
+  .case-gallery,
+  .case-gallery.count-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-gallery .is-wide {
+    grid-column: 1 / -1;
+  }
+
+  .case-cover {
+    grid-template-columns: 96px 1fr;
+    gap: 20px;
+    padding: 16px;
+  }
+
+  .case-cover .monogram {
+    font-size: 28px;
+  }
+
+  .case-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
