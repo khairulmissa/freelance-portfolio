@@ -1,4 +1,4 @@
-# Khairul Miswany · Freelance portfolio
+# KayCobalt by Khairulmissa
 
 Single-page portfolio for freelance work. Vanilla JavaScript with Vite, no UI framework.
 
