@@ -1,5 +1,4 @@
 import { $, $$ } from "./dom.js";
-import { toast } from "./toast.js";
 
 function validate(form) {
   let firstInvalid = null;
@@ -13,24 +12,28 @@ function validate(form) {
   return !firstInvalid;
 }
 
-function summary(form) {
+function compose(form) {
   const data = new FormData(form);
-  return [
-    `Hi Khairul, I'm ${data.get("name") || "interested in working with you"}.`,
+  const lines = [
+    `Hi Khairul, I'm ${data.get("name")}.`,
+    "",
     data.get("service") && `Project type: ${data.get("service")}`,
     data.get("budget") && `Budget: ${data.get("budget")}`,
     data.get("timeline") && `Timeline: ${data.get("timeline")}`,
-    data.get("message") && `\n${data.get("message")}`,
-  ]
-    .filter(Boolean)
-    .join("\n");
+    `Reply to: ${data.get("reply_to")}`,
+    "",
+    data.get("message"),
+  ];
+  return {
+    subject: `Project brief from ${data.get("name")}`,
+    body: lines.filter((line) => line !== null && line !== false).join("\n"),
+  };
 }
 
 export function initBrief({ profile }) {
   const form = $("[data-brief]");
   if (!form) return;
   const status = $("[data-form-status]", form);
-  const submit = $('button[type="submit"]', form);
 
   document.addEventListener("click", (event) => {
     const link = event.target.closest("[data-pick-service]");
@@ -47,12 +50,7 @@ export function initBrief({ profile }) {
     }
   });
 
-  $("[data-whatsapp-brief]", form).addEventListener("click", () => {
-    const url = `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(summary(form))}`;
-    window.open(url, "_blank", "noopener");
-  });
-
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     status.textContent = "";
     if (!validate(form)) {
@@ -60,29 +58,15 @@ export function initBrief({ profile }) {
       return;
     }
 
-    if (import.meta.env.DEV) {
-      status.textContent = "Form sending works once the site is live on Netlify. WhatsApp works now.";
-      return;
-    }
+    const { subject, body } = compose(form);
+    const channel = event.submitter?.dataset.send ?? "whatsapp";
 
-    submit.disabled = true;
-    submit.textContent = "Sending…";
-    try {
-      const response = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(new FormData(form)).toString(),
-      });
-      if (!response.ok) throw new Error(response.statusText);
-      form.reset();
-      form.classList.add("is-sent");
-      status.textContent = "Thanks, your brief is in. I’ll reply within one working day.";
-      toast("Brief sent");
-    } catch {
-      status.textContent = `That didn’t go through. Email me at ${profile.email} or use WhatsApp.`;
-    } finally {
-      submit.disabled = false;
-      submit.textContent = "Send brief";
+    if (channel === "email") {
+      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      status.textContent = `Your email app should open with the brief filled in. If not, write to ${profile.email}.`;
+    } else {
+      window.open(`https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(body)}`, "_blank", "noopener");
+      status.textContent = "WhatsApp should open with the brief filled in. Just press send.";
     }
   });
 }

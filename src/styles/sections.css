@@ -873,14 +873,6 @@
   color: var(--ink-2);
 }
 
-.brief.is-sent .form-status {
-  color: var(--ok);
-}
-
-.hidden-field {
-  position: absolute;
-  left: -9999px;
-}
 
 @media (max-width: 1080px) {
   .hero-grid,

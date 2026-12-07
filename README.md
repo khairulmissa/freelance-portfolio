@@ -31,4 +31,7 @@ A project with `cover: null` shows its `monogram` text in place of an image.
 
 ## Deploy
 
-Netlify reads `netlify.toml`. The contact form uses Netlify Forms; enable form detection in the Netlify dashboard.
+Pushing to `main` builds and publishes the site to GitHub Pages through `.github/workflows/deploy.yml`.
+In the repository settings, set **Pages → Source** to **GitHub Actions**.
+
+The contact form needs no server: it opens WhatsApp or the visitor's email app with the brief filled in.

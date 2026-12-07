@@ -1,5 +1,6 @@
 import { $, $$, el, reducedMotion } from "./dom.js";
 import { observeReveal } from "./reveal.js";
+import { asset } from "./asset.js";
 
 const arrow = () => {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -11,7 +12,7 @@ const arrow = () => {
 
 export function cover(project, className) {
   if (project.cover) {
-    return el("img", { class: className, src: project.cover, alt: "", loading: "lazy", decoding: "async" });
+    return el("img", { class: className, src: asset(project.cover), alt: "", loading: "lazy", decoding: "async" });
   }
   return el("span", { class: `${className} monogram`, "aria-hidden": "true" }, project.monogram);
 }

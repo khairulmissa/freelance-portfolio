@@ -1,4 +1,5 @@
 import { $, el } from "./dom.js";
+import { asset } from "./asset.js";
 
 const HASH_PREFIX = "#work/";
 
@@ -14,7 +15,7 @@ function gallery(project) {
     { class: `case-gallery count-${project.images.length}` },
     project.images.map((image) =>
       el("figure", { class: image.wide ? "is-wide" : null }, [
-        el("img", { src: image.src, alt: image.alt, loading: "lazy", decoding: "async" }),
+        el("img", { src: asset(image.src), alt: image.alt, loading: "lazy", decoding: "async" }),
       ]),
     ),
   );

@@ -269,9 +269,7 @@
             </ul>
           </div>
 
-          <form class="brief reveal" name="brief" method="POST" data-netlify="true" netlify-honeypot="company" data-brief novalidate>
-            <input type="hidden" name="form-name" value="brief" />
-            <p class="hidden-field"><label>Company <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+                    <form class="brief reveal" data-brief novalidate>
 
             <fieldset>
               <legend>What do you need?</legend>
@@ -321,8 +319,8 @@
             </label>
 
             <div class="form-actions">
-              <button class="btn btn-solid" type="submit">Send brief</button>
-              <button class="btn btn-line" type="button" data-whatsapp-brief>Send on WhatsApp instead</button>
+              <button class="btn btn-solid" type="submit" data-send="whatsapp">Send on WhatsApp</button>
+              <button class="btn btn-line" type="submit" data-send="email">Send by email</button>
             </div>
             <p class="form-status" role="status" aria-live="polite" data-form-status></p>
           </form>
